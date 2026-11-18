@@ -72,7 +72,8 @@ describe('features/popup-menu - replace menu provider', function() {
 
           // then
           expect(queryEntry('replace-with-empty-decision')).to.be.null;
-          expect(queryEntries()).to.have.length(2);
+          expect(queryEntry('replace-with-boxed-context')).to.exist;
+          expect(queryEntries()).to.have.length(3);
         })
       );
 
@@ -124,6 +125,27 @@ describe('features/popup-menu - replace menu provider', function() {
 
           expect(
             is(decision.businessObject.decisionLogic, 'dmn:LiteralExpression')
+          ).to.be.true;
+        })
+      );
+
+
+      it('should replace empty decision with boxed context',
+        inject(function(drdReplace, elementRegistry) {
+
+          // given
+          var decision = elementRegistry.get('decision');
+
+          // when
+          openPopup(decision);
+
+          triggerAction('replace-with-boxed-context');
+
+          // then
+          decision = elementRegistry.get('decision');
+
+          expect(
+            is(decision.businessObject.decisionLogic, 'dmn:Context')
           ).to.be.true;
         })
       );

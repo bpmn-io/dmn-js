@@ -90,6 +90,43 @@ describe('features/replace - drd replace', function() {
     }));
 
 
+    it('boxed context', inject(function(elementRegistry, drdReplace) {
+
+      // given
+      var decision = elementRegistry.get('decision');
+
+      var newElementData = {
+        type: 'dmn:Decision',
+        table: false,
+        expression: false,
+        context: true
+      };
+
+      // when
+      var newElement = drdReplace.replaceElement(decision, newElementData);
+
+      // then
+      var businessObject = newElement.businessObject;
+
+      expect(newElement).to.exist;
+      expect(is(businessObject, 'dmn:Decision')).to.be.true;
+
+      var context = businessObject.decisionLogic;
+
+      expect(is(context, 'dmn:Context')).to.be.true;
+
+      // starts out with an empty entry
+      expect(context.contextEntry).to.have.length(1);
+
+      var entry = context.contextEntry[0];
+
+      expect(entry.$parent).to.equal(context);
+      expect(entry.variable.$parent).to.equal(entry);
+      expect(is(entry.value, 'dmn:LiteralExpression')).to.be.true;
+      expect(entry.value.$parent).to.equal(entry);
+    }));
+
+
     it('should keep existing variable when replacing with literal expression', inject(
       function(elementRegistry, drdReplace, drdFactory, modeling) {
 

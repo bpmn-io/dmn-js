@@ -254,3 +254,8 @@ h4.dms-heading {
   position: absolute;
   opacity: 0.5;
 }
+
+/* hide placeholder for expression when typing; the caret does not show next to it */
+.dmn-js-parent .literal-expression .cm-focused .cm-placeholder {
+  display: none;
+}

@@ -67,16 +67,30 @@ export default class InputSelect extends Component {
     }
   }
 
-  componentDidUpdate() {
+  componentDidUpdate(prevProps, prevState) {
     const { optionsVisible } = this.state;
 
     if (!optionsVisible || !this.inputNode) {
       return;
     }
 
+    const opened = !prevState.optionsVisible;
+
+    if (opened && this.inputNode.scrollIntoView) {
+      this.inputNode.scrollIntoView({ block: 'nearest' });
+    }
+
     const optionsBounds = this.getOptionsBounds();
 
-    assign(this._portalEl.style, optionsBounds);
+    assign(this._portalEl.style, {
+      top: '',
+      bottom: '',
+      ...optionsBounds
+    });
+
+    if (opened) {
+      this.scrollToActiveOption();
+    }
   }
 
   getOptionsBounds() {
@@ -86,29 +100,58 @@ export default class InputSelect extends Component {
     } = container.getBoundingClientRect();
 
     const {
-      top: inputTop, left: inputLeft, width, height, bottom: inputBottom
+      top: inputTop, left: inputLeft, width, bottom: inputBottom
     } = this.inputNode.getBoundingClientRect();
 
-    const top = inputTop + height - containerTop + container.scrollTop;
     const left = inputLeft - containerLeft + container.scrollLeft;
 
+    const spaceBelow = Math.max(containerBottom - inputBottom, 0);
+    const spaceAbove = Math.max(inputTop - containerTop, 0);
+
     const bounds = {
-      top: `${top}px`,
       left: `${left}px`,
-      width: `${width}px`,
-      'max-height': `calc(100% - ${top}px)`
+      width: `${width}px`
     };
 
-    // open the options upwards when not even one option (=input height) fits
-    if (containerBottom - inputBottom < height) {
-      const bottom = containerBottom - inputTop;
-      bounds.bottom = `${bottom}px`;
-      bounds['max-height'] = `calc(100% - ${bottom})`;
-
-      delete bounds.top;
+    // open downwards if all options fit, otherwise towards the side with more room
+    if (spaceBelow >= this.getOptionsHeight() || spaceBelow >= spaceAbove) {
+      bounds.top = `${inputBottom - containerTop + container.scrollTop}px`;
+      bounds['max-height'] = `${spaceBelow}px`;
+    } else {
+      bounds.bottom = `${containerBottom - inputTop - container.scrollTop}px`;
+      bounds['max-height'] = `${spaceAbove}px`;
     }
 
     return bounds;
+  }
+
+  getOptionsHeight() {
+    const portalEl = this._portalEl;
+
+    if (!portalEl) {
+      return 0;
+    }
+
+    // content height regardless of max-height, plus borders
+    return portalEl.scrollHeight + portalEl.offsetHeight - portalEl.clientHeight;
+  }
+
+  scrollToActiveOption() {
+    const portalEl = this._portalEl;
+    const active = portalEl && portalEl.querySelector('.option.active');
+
+    if (!active) {
+      return;
+    }
+
+    // scroll the options only, unlike Element#scrollIntoView
+    const { offsetTop, offsetHeight } = active;
+
+    if (offsetTop + offsetHeight > portalEl.scrollTop + portalEl.clientHeight) {
+      portalEl.scrollTop = offsetTop + offsetHeight - portalEl.clientHeight;
+    } else if (offsetTop < portalEl.scrollTop) {
+      portalEl.scrollTop = offsetTop;
+    }
   }
 
   addPortalEl() {

@@ -29,6 +29,17 @@ export default {
         table: false,
         expression: true
       }
+    },
+    {
+      label: 'Boxed context',
+      actionName: 'replace-with-boxed-context',
+      className: 'dmn-icon-decision-table',
+      target: {
+        type: 'dmn:Decision',
+        table: false,
+        expression: false,
+        context: true
+      }
     }
   ],
   BKM: [
@@ -50,6 +61,17 @@ export default {
         type: 'dmn:BusinessKnowledgeModel',
         table: false,
         expression: true
+      }
+    },
+    {
+      label: 'Boxed context',
+      actionName: 'replace-with-boxed-context',
+      className: 'dmn-icon-decision-table',
+      target: {
+        type: 'dmn:BusinessKnowledgeModel',
+        table: false,
+        expression: false,
+        context: true
       }
     }
   ]

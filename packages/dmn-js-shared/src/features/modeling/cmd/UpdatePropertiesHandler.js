@@ -1,4 +1,5 @@
 import {
+  isArray,
   isObject,
   isDefined,
   reduce
@@ -126,6 +127,9 @@ export default class EditPropertiesHandler {
       // handle plain update
       bo.set(key, value);
 
+      // moddle does not set <$parent> on assignment
+      setParent(value, bo);
+
       return {
         changed: result.changed,
         oldProperties: {
@@ -158,4 +162,12 @@ function isContainer(o) {
 
 function isModdleElement(o) {
   return !!o?.$type;
+}
+
+function setParent(value, parent) {
+  if (isModdleElement(value)) {
+    value.$parent = parent;
+  } else if (isArray(value)) {
+    value.forEach(item => setParent(item, parent));
+  }
 }

@@ -39,6 +39,7 @@
   border-radius: var(--surface-border-radius);
   font-size: 14px;
   color: var(--context-menu-color);
+  z-index: 6;
   box-shadow: 1px 1px 1px 1px var(--context-menu-box-shadow-color);
 }
 
@@ -136,4 +137,125 @@
 .dmn-boxed-expression-container .context-menu .context-menu-container th,
 .dmn-boxed-expression-container .context-menu .context-menu-container td {
   padding: 1px;
+}
+
+/* expression type selects */
+.dmn-boxed-expression-container .dmn-boxed-expression-element-logic-selector,
+.dmn-boxed-expression-container .boxed-context-type-select {
+  padding: var(--padding);
+}
+
+/* replace the native arrow with the one of input selects, e.g. type pickers */
+.dmn-boxed-expression-container .expression-type-select {
+  position: relative;
+  display: inline-block;
+
+  & .dms-select {
+    appearance: none;
+    padding-right: 24px;
+  }
+}
+
+.dmn-boxed-expression-container .expression-type-select-icon {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* boxed-context */
+
+/* entry editor, styled like decision table column editors */
+.dmn-boxed-expression-container .context-entry-edit .dms-form-control {
+  padding: 9px 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  & .dms-label {
+    display: block;
+    margin: unset;
+    margin-bottom: 6px;
+    color: var(--bio-text);
+    font-weight: normal;
+  }
+
+  & .dms-input {
+    padding-right: 24px;
+    border-radius: var(--input-border-radius);
+  }
+}
+
+/* drag handle, as in decision tables */
+.dmn-boxed-expression-container .boxed-context-entry-drag {
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  color: transparent;
+  cursor: grab;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-name:hover > .boxed-context-entry-drag {
+  color: var(--bio-text-subtlest);
+
+  &:hover {
+    color: var(--bio-text);
+  }
+}
+
+/* sits on the border above the result, styled like decision table add column controls */
+.dmn-boxed-expression-container .boxed-context-add-entry {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--bio-surface);
+  color: var(--bio-text-on-inverted);
+  background-color: var(--bio-neutral);
+  transform: translate(-50%, -50%);
+
+  &:hover {
+    color: var(--bio-text-on-primary);
+    background-color: var(--bio-primary-hover);
+  }
+
+  &::before {
+    margin-left: 0.1em;
+    margin-right: 0.1em;
+  }
+}
+
+.dmn-boxed-expression-container .boxed-context-entry {
+  &.dragged {
+    color: var(--drag-and-drop-drag-color);
+  }
+
+  &.dragover > td::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 5px;
+    background-color: var(--drag-and-drop-drop-marker-color);
+    pointer-events: none;
+  }
+
+  &.dragover.top > td::before {
+    top: 0;
+  }
+
+  &.dragover.bottom > td::before {
+    bottom: 0;
+  }
 }

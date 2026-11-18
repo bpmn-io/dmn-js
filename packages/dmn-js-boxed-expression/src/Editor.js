@@ -14,6 +14,8 @@ import ElementPropertiesModule from './features/element-properties/editor';
 import CoreModule from './core';
 import ElementVariableModule from './features/element-variable/editor';
 import EditorActionsModule from './features/editor-actions';
+import ElementLogicEditorModule from './features/element-logic/editor';
+import BoxedContextEditorModule from './features/boxed-context/editor';
 
 export class Editor extends Viewer {
   getModules() {
@@ -30,6 +32,8 @@ export class Editor extends Viewer {
       KeyboardModule,
       DataTypesModule,
       ElementVariableModule,
+      ElementLogicEditorModule,
+      BoxedContextEditorModule,
       DmnVariableResolverModule
     ];
   }

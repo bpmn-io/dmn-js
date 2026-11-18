@@ -5,6 +5,8 @@
   --boxed-expression-color: var(--bio-text);
   --boxed-expression-properties-border-color: var(--bio-border);
   --boxed-expression-properties-color: var(--bio-text);
+  --drag-and-drop-drag-color: var(--bio-text-subtlest);
+  --drag-and-drop-drop-marker-color: var(--bio-text-subtle);
   --powered-by-overlay-background-color: hsl(0 0% 0% / 20%);
   --powered-by-overlay-content-background-color: var(--bio-surface);
   --powered-by-overlay-content-border-color: var(--bio-border);
@@ -193,6 +195,29 @@
   border-top: 1px solid var(--element-properties-border-color);
 }
 
+/* body */
+
+/* scroll nested contexts overflow horizontally */
+.dmn-boxed-expression-container .dmn-boxed-expression-body {
+  overflow-x: auto;
+
+  /* keep full height; scrolling makes it shrink otherwise */
+  flex-shrink: 0;
+
+  /*
+   * keep add entry controls on the cell border; scrolling clips at the
+   * padding edge, 10px is half the 16px control plus its 2px ring
+   */
+  margin-top: -10px;
+  padding-top: 10px;
+}
+
+/* element-logic */
+.dmn-boxed-expression-container .dmn-boxed-expression-unsupported {
+  padding: var(--section-padding);
+  color: var(--bio-danger-text);
+}
+
 /* element-variable */
 
 .dmn-boxed-expression-container .element-variable {
@@ -210,4 +235,90 @@
     padding-bottom: 7px;
     color: var(--bio-text-subtle)
   }
+}
+
+/* boxed-context */
+.dmn-boxed-expression-container .boxed-context {
+  width: 100%;
+  border-collapse: collapse;
+
+  /* the enclosing section or cell frames the context */
+  border-style: hidden;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry > td {
+  position: relative;
+  border: 1px solid var(--element-properties-border-color);
+  vertical-align: top;
+
+  /*
+   * cells treat height as a minimum and grow to fit the row; a defined height
+   * lets nested contexts use `height: 100%` to fill the row
+   */
+  height: 1px;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-value > .boxed-context {
+  height: 100%;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-name {
+  width: 1%;
+  padding: 8px 10px 8px 18px;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-value {
+  padding: 0;
+}
+
+/*
+ * set minimum widths on cell content as browsers shrink cells below theirs;
+ * nested contexts widen the table rather than squeezing their cells
+ */
+.dmn-boxed-expression-container .boxed-context-entry-name-content {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-value > * {
+  min-width: 240px;
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-name-text {
+  flex: 1;
+  font-weight: bold;
+
+  &.placeholder {
+    font-weight: normal;
+    color: var(--bio-text-subtle);
+  }
+}
+
+.dmn-boxed-expression-container .boxed-context-entry-type {
+  min-height: 20px;
+  margin-top: 2px;
+  padding: 1px 6px;
+  font-size: 12px;
+  text-align: right;
+  color: var(--bio-text-subtle);
+}
+
+.dmn-boxed-expression-container .boxed-context-result-label {
+  flex: 1;
+  padding: 4px 0;
+  color: var(--bio-text-subtle);
+}
+
+/*
+ * align the first line with the entry name (8px top padding),
+ * accounting for the 4px top padding of the editor content
+ */
+.dmn-boxed-expression-container .boxed-context-entry-value > .textarea {
+  padding: 4px 10px 8px;
+
+  /* grow with the expression rather than scroll, filling at least the row */
+  height: auto;
+  min-height: 100%;
 }
