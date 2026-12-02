@@ -823,6 +823,51 @@ describe('Manager', function() {
     });
 
 
+    it('should export XML without warnings', async function() {
+
+      // given
+      const viewer = new TestViewer();
+
+      await viewer.importXML(diagramXML);
+
+      // when
+      const { warnings } = await viewer.saveXML();
+
+      // then
+      expect(warnings).to.be.empty;
+    });
+
+
+    it('should export XML with warnings', async function() {
+
+      // given
+      const viewer = new TestViewer();
+
+      await viewer.importXML(diagramXML);
+
+      viewer.getDefinitions().$attrs[ 'foo:bar' ] = 'value';
+
+      let doneEvent;
+
+      viewer.on('saveXML.done', function(event) {
+        doneEvent = event;
+      });
+
+      // when
+      const { xml, warnings } = await viewer.saveXML();
+
+      // then
+      expect(xml).not.to.contain('foo:bar');
+
+      expect(warnings).to.have.length(1);
+      expect(warnings[0].message).to.eql(
+        'missing namespace information for <foo:bar=value>'
+      );
+
+      expect(doneEvent.warnings).to.equal(warnings);
+    });
+
+
     it('should emit <saveXML.*> events', async function() {
 
       const viewer = new TestViewer();
@@ -853,7 +898,7 @@ describe('Manager', function() {
       expect(events).to.eql([
         [ 'saveXML.start', [ 'definitions' ] ],
         [ 'saveXML.serialized', [ 'xml' ] ],
-        [ 'saveXML.done', [ 'xml' ] ]
+        [ 'saveXML.done', [ 'xml', 'warnings' ] ]
       ]);
     });
 
