@@ -8,6 +8,10 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `DEPS`: update to `dmn-moddle@12.3.0`
+* `FEAT`: view and edit boxed contexts ([#372](https://github.com/bpmn-io/dmn-js/issues/372))
+* `FEAT`: create decisions and business knowledge models implemented by a boxed context ([#372](https://github.com/bpmn-io/dmn-js/issues/372))
+* `FEAT`: show an `Enter expression` placeholder in empty literal expressions
+* `FIX`: open type picker dropdown upwards if there is more room above, and scroll the selected option into view
 
 ## 18.1.0
 

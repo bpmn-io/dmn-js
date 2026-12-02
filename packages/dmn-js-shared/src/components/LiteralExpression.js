@@ -6,7 +6,7 @@ import { EditorView } from '@codemirror/view';
 
 /**
  * A drop-in replacement for ContentEditable which uses FEEL editor under the hood.
- * It does not support placeholder.
+ * It shows an `Enter expression` placeholder unless `noPlaceholder` is set.
  *
  * The callback `onInput(text)` receives text (including line breaks)
  * only. Updating the value via props will update the selection
@@ -45,6 +45,7 @@ export default class LiteralExpression extends Component {
     };
 
     this._feelLanguageContext = context.injector?.get('feelLanguageContext', false);
+    this._translate = context.injector?.get('translate', false) || (text => text);
   }
 
   _getFeelLanguageContext() {
@@ -63,6 +64,7 @@ export default class LiteralExpression extends Component {
       dialect: this.props.feelLanguageDialect,
       container: this.node,
       onChange: this.handleChange,
+      placeholder: this.props.noPlaceholder ? undefined : this._translate('Enter expression'),
       value: this.state.value,
       variables: this.props.variables || [],
       extensions: [

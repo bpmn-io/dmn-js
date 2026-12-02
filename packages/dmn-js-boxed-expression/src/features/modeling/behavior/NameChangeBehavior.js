@@ -40,11 +40,16 @@ export default class NameChangeBehavior extends CommandInterceptor {
 
     return (
       is(element, 'dmn:InformationItem') &&
-      parent && parent.get('variable') === element
+      is(parent, 'dmn:NamedElement') &&
+      parent.get('variable') === element
     );
   }
 
   isVariableContainer(element) {
+    if (!is(element, 'dmn:NamedElement')) {
+      return false;
+    }
+
     const variable = element.get('variable');
 
     return variable && is(variable, 'dmn:InformationItem');

@@ -134,26 +134,27 @@ describe('components/LiteralExpression', function() {
   });
 
 
-  // not supported in bpmn-io/feel-editor
-  it.skip('should render placeholder', function() {
-
-    // given
-    const placeholder = 'placeholder';
+  it('should render placeholder', function() {
 
     // when
     const node = renderToNode(
-      <LiteralExpression
-        className={ 'other' }
-        value={ '' }
-        placeholder={ placeholder }
-      />
+      <LiteralExpression value="" />
     );
 
     // then
-    expect(node).to.exist;
-    expect(innerText(node)).to.eql('');
+    expect(domQuery('.cm-placeholder', node).textContent).to.eql('Enter expression');
+  });
 
-    expect(matches(node, '.content-editable.placeholder.other')).to.be.true;
+
+  it('should NOT render placeholder if disabled', function() {
+
+    // when
+    const node = renderToNode(
+      <LiteralExpression value="" noPlaceholder />
+    );
+
+    // then
+    expect(domQuery('.cm-placeholder', node)).not.to.exist;
   });
 
 
