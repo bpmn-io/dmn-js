@@ -273,6 +273,7 @@ export default class Manager {
    * @typedef {Object} SaveXMLResult
    *
    * @property {string} xml
+   * @property {Array<Object>} warnings
    */
 
   /**
@@ -323,7 +324,7 @@ export default class Manager {
             xml: xml
           }) || xml;
 
-          return { xml };
+          return { xml, warnings: result.warnings };
         }).catch((error) => ({ error }))
         .then((result) => {
 
@@ -332,7 +333,7 @@ export default class Manager {
           if (result.error) {
             reject(result.error);
           } else {
-            resolve({ xml: result.xml });
+            resolve({ xml: result.xml, warnings: result.warnings });
           }
         });
 
