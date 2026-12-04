@@ -1,49 +1,43 @@
 import { is } from 'dmn-js-shared/lib/util/ModelUtil';
 
-const FALLBACK_PRIORITY = 100;
+const LOGIC_PROPERTY = {
+  'dmn:Decision': 'decisionLogic',
+  'dmn:BusinessKnowledgeModel': 'encapsulatedLogic',
+  'dmn:FunctionDefinition': 'body'
+};
 
+/**
+ * Provides access to the boxed expression implementing the viewed decision
+ * or business knowledge model.
+ */
 export default class ElementLogic {
-  static $inject = [ 'components' ];
+  static $inject = [ 'viewer' ];
 
-  constructor(components) {
-    components.onGetComponent('body', () => {
-      return LogicComponent;
-    });
+  constructor(viewer) {
+    this._viewer = viewer;
+  }
 
-    components.onGetComponent('expression', FALLBACK_PRIORITY, () => FallbackExpression);
+  /**
+   * @return {ModdleElement|undefined}
+   */
+  getLogic() {
+    const element = this._viewer.getRootElement();
+    const property = getLogicProperty(element);
+
+    return property && element.get(property);
   }
 }
 
-function LogicComponent(_, { injector }) {
-  const components = injector.get('components');
-  const viewer = injector.get('viewer');
+/**
+ * Get the property holding the boxed expression of an element,
+ * e.g. `decisionLogic` of a decision.
+ *
+ * @param {ModdleElement} element
+ *
+ * @return {string|undefined}
+ */
+export function getLogicProperty(element) {
+  const type = Object.keys(LOGIC_PROPERTY).find(type => is(element, type));
 
-  const rootElement = viewer.getRootElement();
-  const expression = getLogic(rootElement);
-
-  const Expression = components.getComponent('expression', {
-    expression
-  });
-
-  return (
-    <Expression expression={ expression } />
-  );
-}
-
-function getLogic(element) {
-  if (is(element, 'dmn:Decision')) {
-    return element.get('decisionLogic');
-  } else if (is(element, 'dmn:BusinessKnowledgeModel')) {
-    return element.get('encapsulatedLogic');
-  }
-}
-
-function FallbackExpression({ expression }) {
-  return (
-    <div>
-      <span style="color:red;">
-        Expression of type { expression.$type } is not supported.
-      </span>
-    </div>
-  );
+  return type && LOGIC_PROPERTY[type];
 }

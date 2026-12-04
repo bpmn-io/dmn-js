@@ -3,6 +3,7 @@ import { bootstrapModeler, inject } from 'test/helper';
 
 import simpleStringEditXML from '../../../literal-expression.dmn';
 import noVariableXML from '../../../no-variable.dmn';
+import boxedContextXML from '../../boxed-context/boxed-context.dmn';
 
 import CoreModule from 'src/core';
 import Modeling from 'src/features/modeling';
@@ -77,6 +78,34 @@ describe('NameChangeBehavior', function() {
         const variable = decision.get('variable');
 
         expect(variable).not.to.exist;
+      }
+    ));
+  });
+
+
+  describe('context entry', function() {
+
+    beforeEach(bootstrapModeler(boxedContextXML, {
+      modules: [
+        CoreModule,
+        Modeling
+      ],
+    }));
+
+
+    it('should NOT add name to entry when variable name is changed', inject(
+      function(modeling, viewer) {
+
+        // given
+        const context = viewer.getRootElement().get('decisionLogic');
+        const entry = context.get('contextEntry')[0];
+
+        // when
+        modeling.updateProperties(entry.get('variable'), { name: 'foo' });
+
+        // then
+        expect(entry.get('variable').get('name')).to.equal('foo');
+        expect(entry.get('name')).not.to.exist;
       }
     ));
   });

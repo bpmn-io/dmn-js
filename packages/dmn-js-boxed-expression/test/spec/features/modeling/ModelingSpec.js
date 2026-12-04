@@ -135,6 +135,50 @@ describe('Modeling', function() {
         expect(viewer.getRootElement().variable).to.equal(newVariable);
       })
     );
+
+
+    it('should assign parent', inject(function(modeling, viewer, moddle) {
+
+      // given
+      const decision = viewer.getRootElement();
+
+      const newVariable = moddle.create('dmn:InformationItem', {
+        name: 'foo'
+      });
+
+      // when
+      modeling.updateProperties(decision, { variable: newVariable });
+
+      // then
+      expect(newVariable.$parent).to.equal(decision);
+    }));
+
+
+    it('should assign parent to each element of a list',
+      inject(function(modeling, viewer, moddle) {
+
+        // given
+        const decision = viewer.getRootElement();
+
+        const context = moddle.create('dmn:Context');
+
+        const entries = [
+          moddle.create('dmn:ContextEntry'),
+          moddle.create('dmn:ContextEntry')
+        ];
+
+        modeling.updateProperties(decision, { decisionLogic: context });
+
+        // when
+        modeling.updateProperties(context, { contextEntry: entries });
+
+        // then
+        expect(entries.map(entry => entry.$parent)).to.eql([
+          context,
+          context
+        ]);
+      })
+    );
   });
 
 

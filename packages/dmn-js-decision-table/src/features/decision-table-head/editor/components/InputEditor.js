@@ -95,6 +95,7 @@ export default class InputEditor extends Component {
           <ExpressionEditor
             label={ this.translate('Input expression') }
             placeholder={ this.translate('Enter expression') }
+            noPlaceholder
             className={
               [
                 'ref-text',

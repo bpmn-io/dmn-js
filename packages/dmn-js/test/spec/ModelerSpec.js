@@ -47,6 +47,7 @@ describe('Modeler', function() {
   const diagram = require('./diagram.dmn');
   const noDi = require('./no-di.dmn');
   const noDisplayableContents = require('./no-displayable-contents.dmn');
+  const boxedContext = require('./boxed-context.dmn');
 
   let container;
   let editor;
@@ -334,6 +335,42 @@ describe('Modeler', function() {
 
     expect(warnings).to.have.lengthOf(0);
   });
+
+
+  it('should open DMN boxed context', async function() {
+
+    // given
+    await editor.importXML(boxedContext, { open: false });
+
+    const views = editor.getViews();
+    const contextView = views.filter(v => v.type === 'boxedExpression')[0];
+
+    // assume
+    expect(contextView.element.id).to.eql('season');
+
+    // when
+    const { warnings } = await editor.open(contextView);
+
+    // then
+    expect(warnings).to.have.lengthOf(0);
+  });
+
+
+  it('should not open boxed expression view for a literal expression',
+    async function() {
+
+      // given
+      await editor.importXML(boxedContext, { open: false });
+
+      // when
+      const views = editor.getViews();
+
+      // then
+      // the dedicated literal expression view stays the only one
+      const dishViews = views.filter(v => v.element.id === 'dish');
+
+      expect(dishViews.map(v => v.type)).to.eql([ 'literalExpression' ]);
+    });
 
 
   (singleStart ? it.only : it)('should open DRD', async function() {
