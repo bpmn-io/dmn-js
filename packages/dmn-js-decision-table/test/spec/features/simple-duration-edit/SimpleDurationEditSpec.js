@@ -13,6 +13,7 @@ import {
   triggerInputSelectChange,
   triggerClick
 } from 'dmn-js-shared/test/util/EventUtil';
+import { translateModule } from 'dmn-js-shared/test/util/TranslateUtil';
 
 import simpleDurationEditXML from './simple-duration-edit.dmn';
 
@@ -379,6 +380,41 @@ describe('simple duration edit - type names per DMN specification', function() {
 
     // then
     expect(simpleEdit).to.exist;
+  });
+
+});
+
+
+describe('simple duration edit - translation', function() {
+
+  beforeEach(bootstrapModeler(simpleDurationEditXML, {
+    modules: [
+      CoreModule,
+      InteractionEventsModule,
+      ModelingModule,
+      DecisionRulesEditorModule,
+      SimpleDurationEditModule,
+      translateModule
+    ],
+    debounceInput: false
+  }));
+
+  let testContainer;
+
+  beforeEach(function() {
+    testContainer = TestContainer.get(this);
+  });
+
+
+  it('should translate comparison heading', function() {
+
+    // when
+    const simpleEdit = openSimpleEdit('inputEntry4', testContainer);
+
+    // then
+    const heading = domQuery('h4.dms-heading', simpleEdit);
+
+    expect(heading.textContent).to.equal('tr(Value)');
   });
 
 });
