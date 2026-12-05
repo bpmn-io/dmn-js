@@ -213,7 +213,7 @@ export default class InputDurationEdit extends Component {
     return (
       <div className="comparison">
 
-        <h4 className="dms-heading">Value</h4>
+        <h4 className="dms-heading">{ this._translate('Value') }</h4>
 
         <div className="dms-fill-row dms-input-duration-edit-row">
           <InputSelect

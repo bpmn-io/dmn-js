@@ -8,6 +8,7 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `DEPS`: update to `dmn-moddle@12.3.0`
+* `FIX`: translate the `Value` heading of the duration editor in comparison mode ([#1065](https://github.com/bpmn-io/dmn-js/issues/1065))
 
 ## 18.1.0
 
