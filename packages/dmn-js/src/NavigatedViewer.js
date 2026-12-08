@@ -51,6 +51,9 @@ export default class Viewer extends Manager {
           return (
             is(element, 'dmn:BusinessKnowledgeModel') &&
             getBoxedExpression(element)
+          ) || (
+            is(element, 'dmn:Decision') &&
+            is(getBoxedExpression(element), 'dmn:Context')
           );
         }
       }

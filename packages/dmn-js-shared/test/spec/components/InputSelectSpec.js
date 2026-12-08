@@ -26,6 +26,8 @@ import {
 
 import InputSelect from 'src/components/InputSelect';
 
+import sharedCSS from '../../../assets/css/dmn-js-shared.css';
+
 const OPTIONS = [ {
   label: 'Foo',
   value: 'foo'
@@ -333,6 +335,120 @@ describe('components/InputSelect', function() {
       expect(optionsBounds.top).to.be.lessThan(inputSelectBounds.top);
       expect(optionsBounds.bottom).to.eql(inputSelectBounds.top);
       expect(optionsBounds.left).to.eql(inputSelectBounds.left);
+    });
+
+
+    it('should open options upwards if not all of them fit below', function() {
+
+      // given
+      // room for about one option below the input, plenty above
+      const options = createOptions(8);
+
+      const renderedTree = renderIntoDocument(
+        <DiContainer injector={ injector }>
+          <InputSelect options={ options } />
+          <div style={ { height: '40px' } } />
+        </DiContainer>
+      );
+
+      // move input (and spacer) to the bottom of the container
+      const container = injector.get('renderer').getContainer();
+      container.style.display = 'flex';
+      container.style['flex-direction'] = 'column-reverse';
+
+      const inputSelect =
+        findRenderedDOMElementWithClass(renderedTree, 'dms-input-select');
+
+      // when
+      triggerClick(inputSelect);
+
+      // then
+      const portal = container.querySelector('.dms-select-options');
+      const inputSelectBounds = inputSelect.getBoundingClientRect();
+      const portalBounds = portal.getBoundingClientRect();
+
+      expect(portalBounds.bottom).to.be.closeTo(inputSelectBounds.top, 1);
+
+      // all options visible, none cut off
+      expect(portal.scrollHeight).to.be.at.most(portal.clientHeight);
+    });
+
+
+    it('should limit options to the room available', function() {
+
+      // given
+      const options = createOptions(100);
+
+      const renderedTree = renderIntoDocument(
+        <DiContainer injector={ injector }>
+          <InputSelect options={ options } />
+        </DiContainer>
+      );
+
+      const container = injector.get('renderer').getContainer();
+
+      const inputSelect =
+        findRenderedDOMElementWithClass(renderedTree, 'dms-input-select');
+
+      // when
+      triggerClick(inputSelect);
+
+      // then
+      const portal = container.querySelector('.dms-select-options');
+
+      expect(portal.getBoundingClientRect().bottom)
+        .to.be.at.most(container.getBoundingClientRect().bottom + 1);
+      expect(portal.scrollHeight).to.be.greaterThan(portal.clientHeight);
+    });
+
+
+    describe('styled', function() {
+
+      // options scroll as styled by the stylesheet only
+      let style;
+
+      before(function() {
+        style = document.createElement('style');
+        style.textContent = sharedCSS;
+
+        document.head.appendChild(style);
+      });
+
+      after(function() {
+        style.remove();
+      });
+
+
+      it('should reveal active option', function() {
+
+        // given
+        const options = createOptions(100);
+
+        const renderedTree = renderIntoDocument(
+          <DiContainer injector={ injector }>
+            <InputSelect options={ options } value="option-99" />
+          </DiContainer>
+        );
+
+        const container = injector.get('renderer').getContainer();
+
+        const inputSelect =
+          findRenderedDOMElementWithClass(renderedTree, 'dms-input-select');
+
+        // when
+        triggerClick(inputSelect);
+
+        // then
+        const portal = container.querySelector('.dms-select-options');
+        const active = portal.querySelector('.option.active');
+
+        const portalBounds = portal.getBoundingClientRect();
+        const activeBounds = active.getBoundingClientRect();
+
+        expect(activeBounds.top).to.be.at.least(portalBounds.top - 1);
+        expect(activeBounds.bottom).to.be.at.most(portalBounds.bottom + 1);
+      });
+
     });
 
 
@@ -669,6 +785,13 @@ function getKeyboardMock(testContainer) {
 
     removeListener() {}
   };
+}
+
+function createOptions(count) {
+  return Array.from({ length: count }, (_, index) => ({
+    label: `Option ${ index }`,
+    value: `option-${ index }`
+  }));
 }
 
 function getRendererMock(testContainer) {

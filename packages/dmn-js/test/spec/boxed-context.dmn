@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="definitions_dish" name="Desired Dish" namespace="party">
+  <decision id="season" name="Season">
+    <variable id="InformationItem_season" name="season" typeRef="Any" />
+    <context id="Context_1">
+      <contextEntry id="ContextEntry_1">
+        <variable id="InformationItem_1" name="temperature" typeRef="number" />
+        <literalExpression id="LiteralExpression_1">
+          <text>21</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision id="dish" name="Dish">
+    <variable id="InformationItem_dish" name="dish" typeRef="string" />
+    <literalExpression id="LiteralExpression_2">
+      <text>"stew"</text>
+    </literalExpression>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="season">
+        <dc:Bounds height="55" width="100" x="150" y="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape dmnElementRef="dish">
+        <dc:Bounds height="55" width="100" x="300" y="80" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

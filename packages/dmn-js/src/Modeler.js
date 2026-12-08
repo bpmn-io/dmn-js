@@ -51,6 +51,9 @@ export default class Modeler extends EditingManager {
           return (
             is(element, 'dmn:BusinessKnowledgeModel') &&
             getBoxedExpression(element)
+          ) || (
+            is(element, 'dmn:Decision') &&
+            is(getBoxedExpression(element), 'dmn:Context')
           );
         }
       }

@@ -100,10 +100,13 @@ class FeelEditor extends Component {
 
     // TODO(@barmac): display only a single editor;
     // required to workaround "replaceChild" error
+    //
+    // only the plain text editor shows a placeholder
     return <div className={ className } onClick={ this.onFocus }>
       { focussed &&
         <LiteralExpression
           { ...this.props }
+          noPlaceholder
           autoFocus={ true }
           onBlur={ this.onBlur }
         />

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="dish" name="Desired Dish" namespace="party">
+  <decision id="season" name="Season">
+    <variable id="InformationItem_season" name="season" typeRef="Any" />
+    <context id="Context_1">
+      <contextEntry id="ContextEntry_1">
+        <variable id="InformationItem_1" name="temperature" typeRef="number" />
+        <literalExpression id="LiteralExpression_1">
+          <text>21</text>
+        </literalExpression>
+      </contextEntry>
+      <contextEntry id="ContextEntry_2">
+        <variable id="InformationItem_2" name="nested" typeRef="Any" />
+        <context id="Context_2">
+          <contextEntry id="ContextEntry_3">
+            <variable id="InformationItem_3" name="inner" typeRef="string" />
+            <literalExpression id="LiteralExpression_2">
+              <text>"warm"</text>
+            </literalExpression>
+          </contextEntry>
+          <contextEntry id="ContextEntry_4">
+            <literalExpression id="LiteralExpression_3">
+              <text>inner</text>
+            </literalExpression>
+          </contextEntry>
+        </context>
+      </contextEntry>
+    </context>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="season">
+        <dc:Bounds height="55" width="100" x="150" y="80" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

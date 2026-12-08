@@ -72,6 +72,30 @@ export default function DrdReplace(drdFactory, replace, selection, modeling) {
       setBoxedExpression(newBusinessObject, literalExpression, drdFactory);
     }
 
+    if (target.context) {
+
+      // start out with an entry; the result entry is added once implemented
+      // in the boxed expression editor
+      var entryValue = drdFactory.create('dmn:LiteralExpression');
+
+      var entryVariable = drdFactory.create('dmn:InformationItem', { name: '' });
+
+      var entry = drdFactory.create('dmn:ContextEntry', {
+        variable: entryVariable,
+        value: entryValue
+      });
+
+      var context = drdFactory.create('dmn:Context', {
+        contextEntry: [ entry ]
+      });
+
+      entryValue.$parent = entry;
+      entryVariable.$parent = entry;
+      entry.$parent = context;
+
+      setBoxedExpression(newBusinessObject, context, drdFactory);
+    }
+
     return replace.replaceElement(element, newElement, hints);
   }
 
