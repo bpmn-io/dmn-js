@@ -18,7 +18,7 @@ Create a pull request if you would like to have an in-depth discussion about som
 
 ## Setting up the project locally
 
-The project development runs on top of the [table-js](https://github.com/bpmn-io/table-js) master branch. The following code snippet sets up both libraries linking table-js to dmn-js.
+The project development runs on top of the [table-js](https://github.com/bpmn-io/table-js) `main` branch. The following code snippet sets up both libraries linking table-js to dmn-js.
 
 ```sh
 mkdir bpmn.io
