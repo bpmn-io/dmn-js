@@ -5,7 +5,8 @@ import {
 import inherits from 'inherits-browser';
 
 import {
-  is
+  is,
+  isAny
 } from 'dmn-js-shared/lib/util/ModelUtil';
 
 import BaseElementFactory from 'diagram-js/lib/core/ElementFactory';
@@ -16,6 +17,14 @@ export var DECISION_SERVICE_SIZE = { width: 320, height: 320 };
 export var DECISION_SERVICE_PADDING = 20;
 export var INPUT_DATA_SIZE = { width: 125, height: 45 };
 export var KNOWLEDGE_SOURCE_SIZE = { width: 100, height: 63 };
+
+// the DMN XSD requires a name on these elements
+var NAMED_ELEMENT_TYPES = [
+  'dmn:Decision',
+  'dmn:InputData',
+  'dmn:BusinessKnowledgeModel',
+  'dmn:KnowledgeSource'
+];
 
 
 /**
@@ -53,6 +62,10 @@ ElementFactory.prototype.createDrdElement = function(elementType, attrs) {
     }
 
     businessObject = drdFactory.create(attrs.type);
+
+    if (isAny(businessObject, NAMED_ELEMENT_TYPES) && !businessObject.name) {
+      businessObject.name = '';
+    }
   }
 
   if (!businessObject.di) {
