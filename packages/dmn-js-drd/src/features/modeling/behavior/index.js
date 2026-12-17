@@ -2,6 +2,7 @@ import CreateConnectionBehavior from './CreateConnectionBehavior';
 import DecisionServiceBehavior from './DecisionServiceBehavior';
 import CreateShapeBehavior from './CreateShapeBehavior';
 import LayoutConnectionBehavior from './LayoutConnectionBehavior';
+import RemoveConnectionBehavior from './RemoveConnectionBehavior';
 import ReplaceConnectionBehavior from './ReplaceConnectionBehavior';
 import ReplaceElementBehavior from './ReplaceElementBehavior';
 import IdChangeBehavior from
@@ -16,6 +17,7 @@ export default {
     'idChangeBehavior',
     'nameChangeBehavior',
     'layoutConnectionBehavior',
+    'removeConnectionBehavior',
     'replaceConnectionBehavior',
     'replaceElementBehavior'
   ],
@@ -25,6 +27,7 @@ export default {
   idChangeBehavior: [ 'type', IdChangeBehavior ],
   nameChangeBehavior: [ 'type', NameChangeBehavior ],
   layoutConnectionBehavior: [ 'type', LayoutConnectionBehavior ],
+  removeConnectionBehavior: [ 'type', RemoveConnectionBehavior ],
   replaceConnectionBehavior: [ 'type', ReplaceConnectionBehavior ],
   replaceElementBehavior: [ 'type', ReplaceElementBehavior ]
 };
