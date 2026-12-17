@@ -7,6 +7,8 @@ import UpdateLabelHandler from '../label-editing/cmd/UpdateLabelHandler.js';
 import UpdatePropertiesHandler from './cmd/UpdatePropertiesHandler.js';
 import UpdateModdlePropertiesHandler from './cmd/UpdateModdlePropertiesHandler.js';
 
+import { isParent } from '../rules/DrdRules.js';
+
 
 /**
  * DMN modeling.
@@ -49,7 +51,13 @@ Modeling.prototype.connect = function(source, target, attrs, hints) {
       rootElement = this._canvas.getRootElement();
 
   if (!attrs) {
-    attrs = drdRules.canConnect(source, target) || { type: 'dmn:Association' };
+    attrs = drdRules.canConnect(source, target);
+
+    if (!attrs && (isParent(source, target) || isParent(target, source))) {
+      return;
+    }
+
+    attrs = attrs || { type: 'dmn:Association' };
   }
 
   return this.createConnection(source, target, attrs, rootElement, hints);

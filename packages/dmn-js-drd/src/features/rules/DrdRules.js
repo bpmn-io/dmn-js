@@ -28,9 +28,10 @@ DrdRules.prototype.init = function() {
 
   this.addRule('connection.create', function(context) {
     var source = context.source,
-        target = context.target;
+        target = context.target,
+        hints = context.hints;
 
-    return canConnect(source, target);
+    return canConnect(source, target, null, hints);
   });
 
   this.addRule('connection.reconnect', function(context) {
@@ -80,12 +81,16 @@ DrdRules.prototype.canCreate = canCreate;
 DrdRules.prototype.canMove = canMove;
 
 
-function canConnect(source, target) {
+function canConnect(source, target, connection, hints) {
   if (!source || isLabel(source) || !target || isLabel(target)) {
     return null;
   }
 
   if (source === target) {
+    return false;
+  }
+
+  if (isParent(source, target, hints) || isParent(target, source, hints)) {
     return false;
   }
 
@@ -205,6 +210,16 @@ function canMove(elements, target) {
   }
 
   return false;
+}
+
+/**
+ * Check whether <parent> is the parent of <element>, or will be once
+ * <element> is created at `hints.targetParent`.
+ */
+export function isParent(parent, element, hints) {
+  var elementParent = element.parent || (hints && hints.targetParent);
+
+  return !!elementParent && elementParent === parent;
 }
 
 export function isLabel(element) {

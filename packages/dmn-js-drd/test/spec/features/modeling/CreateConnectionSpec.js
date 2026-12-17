@@ -421,4 +421,53 @@ describe('features/modeling - create connection', function() {
 
   });
 
+
+
+  describe('decision service', function() {
+
+    var diagramXML = require('../../../fixtures/dmn/decision-service.dmn');
+
+    beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
+
+    it('should NOT connect decision service to contained decision', inject(
+      function(modeling, elementRegistry) {
+
+        // given
+        var decisionService = elementRegistry.get('DecisionService'),
+            decision = elementRegistry.get('EncapsulatedDecision');
+
+        // when
+        var connection = modeling.connect(decisionService, decision);
+
+        // then
+        expect(connection).not.to.exist;
+        expect(decisionService.outgoing).to.be.empty;
+      }
+    ));
+
+
+    it('should NOT connect decision appended inside decision service', inject(
+      function(modeling, elementRegistry) {
+
+        // given
+        var decisionService = elementRegistry.get('DecisionService');
+
+        // when
+        var decision = modeling.appendShape(
+          decisionService,
+          { type: 'dmn:Decision' },
+          { x: 640, y: 500 },
+          decisionService
+        );
+
+        // then
+        expect(decision.parent).to.equal(decisionService);
+        expect(decision.incoming).to.be.empty;
+        expect(decisionService.outgoing).to.be.empty;
+      }
+    ));
+
+  });
+
 });
