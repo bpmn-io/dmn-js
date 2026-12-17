@@ -211,6 +211,65 @@ describe('features/rules', function() {
   });
 
 
+  describe('connect decision service', function() {
+
+    var diagramXML = require('../../../fixtures/dmn/decision-service.dmn');
+
+    beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
+
+
+    it('decision service -> contained decision', expectCanConnect(
+      'DecisionService',
+      'EncapsulatedDecision',
+      false
+    ));
+
+
+    it('contained decision -> decision service', expectCanConnect(
+      'EncapsulatedDecision',
+      'DecisionService',
+      false
+    ));
+
+
+    it('decision service -> decision created inside', inject(
+      function(drdRules, elementFactory, elementRegistry) {
+
+        // given
+        var decisionService = elementRegistry.get('DecisionService'),
+            decision = elementFactory.create('shape', { type: 'dmn:Decision' });
+
+        // when
+        var allowed = drdRules.canConnect(decisionService, decision, null, {
+          targetParent: decisionService
+        });
+
+        // then
+        expect(allowed).to.be.false;
+      }
+    ));
+
+
+    it('decision service -> decision created outside', inject(
+      function(drdRules, elementFactory, elementRegistry) {
+
+        // given
+        var decisionService = elementRegistry.get('DecisionService'),
+            decision = elementFactory.create('shape', { type: 'dmn:Decision' });
+
+        // when
+        var allowed = drdRules.canConnect(decisionService, decision, null, {
+          targetParent: decisionService.parent
+        });
+
+        // then
+        expect(allowed).to.eql({ type: 'dmn:KnowledgeRequirement' });
+      }
+    ));
+
+  });
+
+
   describe('create', function() {
 
     var diagramXML = require('./drd-rules.dmn');

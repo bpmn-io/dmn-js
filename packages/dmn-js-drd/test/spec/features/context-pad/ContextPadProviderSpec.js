@@ -554,6 +554,35 @@ describe('features - context-pad', function() {
 
     });
 
+
+    it('should NOT connect decision dropped into the service', inject(
+      function(contextPad, dragging, elementRegistry) {
+
+        // given
+        var decisionService = elementRegistry.get('DecisionService');
+
+        contextPad.open(decisionService);
+
+        // when
+        contextPad.trigger('dragstart', padEvent('append.decision'));
+
+        dragging.move(canvasEvent({ x: 600, y: 500 }));
+        dragging.hover({ element: decisionService });
+        dragging.move(canvasEvent({ x: 620, y: 520 }));
+        dragging.end();
+
+        // then
+        var decision = decisionService.children.find(function(child) {
+          return child.type === 'dmn:Decision' &&
+            ![ 'OutputDecision', 'EncapsulatedDecision' ].includes(child.id);
+        });
+
+        expect(decision).to.exist;
+        expect(decision.incoming).to.be.empty;
+        expect(decisionService.outgoing).to.be.empty;
+      }
+    ));
+
   });
 
 });
