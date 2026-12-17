@@ -6,8 +6,10 @@ All notable changes to [dmn-js](https://github.com/bpmn-io/dmn-js) are documente
 
 ___Note:__ Yet to be released changes appear here._
 
+## 18.2.0
+
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
-* `FIX`: do not connect a decision service to the elements it contains ([#1079](https://github.com/bpmn-io/dmn-js/issues/1079))
+* `FIX`: do not connect a decision service to the elements it contains, remove requirement when moving a decision into its service ([#1079](https://github.com/bpmn-io/dmn-js/issues/1079))
 * `DEPS`: update to `dmn-moddle@12.3.0`
 
 ## 18.1.0
