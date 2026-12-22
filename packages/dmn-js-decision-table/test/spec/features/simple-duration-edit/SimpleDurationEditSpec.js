@@ -384,6 +384,48 @@ describe('simple duration edit - type names per DMN specification', function() {
 });
 
 
+describe('simple duration edit - translate', function() {
+
+  const translateModule = {
+    translate: [ 'value', function(template) {
+      return `[x] ${ template }`;
+    } ]
+  };
+
+  beforeEach(bootstrapModeler(simpleDurationEditXML, {
+    modules: [
+      CoreModule,
+      InteractionEventsModule,
+      ModelingModule,
+      DecisionRulesEditorModule,
+      SimpleDurationEditModule,
+      translateModule
+    ],
+    debounceInput: false
+  }));
+
+  let testContainer;
+
+  beforeEach(function() {
+    testContainer = TestContainer.get(this);
+  });
+
+
+  it('should translate all headings of comparison', function() {
+
+    // when
+    const simpleEdit = openSimpleEdit('inputEntry4', testContainer);
+
+    // then
+    const headings = Array.from(domQueryAll('.dms-heading', simpleEdit))
+      .map(heading => heading.textContent);
+
+    expect(headings).to.eql([ '[x] Edit duration', '[x] Value' ]);
+  });
+
+});
+
+
 // helper //////////
 function openSimpleEdit(elementId, container) {
   const cell = domQuery(`[data-element-id="${elementId}"]`, container);
