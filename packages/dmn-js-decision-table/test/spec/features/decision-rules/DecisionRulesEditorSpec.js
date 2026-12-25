@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { bootstrapModeler, inject, act } from 'test/helper';
+import { bootstrapModeler, inject, injectAsync, act } from 'test/helper';
 
 import { query as domQuery } from 'min-dom';
 
@@ -433,6 +433,56 @@ describe('features/decision-rules', function() {
   });
 
 
+  describe('undo', function() {
+
+    beforeEach(bootstrapModeler(languageExpressionXML, {
+      modules: [
+        CoreModule,
+        ModelingModule,
+        DecisionRulesModule,
+        DecisionRulesEditorModule
+      ],
+      expressionLanguages: {
+        options: CUSTOM_EXPRESSION_LANGUAGES
+      },
+    }));
+
+
+    it('should debounce cell updates', injectAsync(function(done) {
+
+      return function(elementRegistry, commandStack) {
+
+        // given
+        const cell = elementRegistry.get('inputEntry1');
+        const originalText = cell.businessObject.text;
+
+        const editor = queryEditor('[data-element-id="inputEntry1"]', testContainer);
+
+        editor.focus();
+
+        // when
+        triggerInputEvent(editor, 'a');
+        triggerInputEvent(editor, 'ab');
+        triggerInputEvent(editor, 'abc');
+
+        setTimeout(function() {
+          editor.blur();
+
+          // then
+          expect(cell.businessObject.text).to.equal('abc');
+
+          commandStack.undo();
+
+          expect(cell.businessObject.text).to.equal(originalText);
+
+          done();
+        }, 400);
+      };
+    }));
+
+  });
+
+
   describe('placeholder', function() {
 
     beforeEach(bootstrapModeler(emptyRuleXML, {
@@ -558,3 +608,4 @@ function isFirefox() {
 function skipFF() {
   return isFirefox() ? it.only : it;
 }
+
