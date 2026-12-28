@@ -137,6 +137,33 @@ describe('features/modeling - create elements', function() {
     ));
 
 
+    forEach([
+      'dmn:Decision',
+      'dmn:InputData',
+      'dmn:BusinessKnowledgeModel',
+      'dmn:KnowledgeSource'
+    ], function(type) {
+
+      it('should create <' + type + '> with an empty name by default', inject(
+        function(canvas, elementFactory, modeling) {
+
+          // given
+          var rootElement = canvas.getRootElement();
+
+          // when
+          var shape = elementFactory.createShape({ type: type });
+
+          modeling.createShape(shape, { x: 100, y: 100 }, rootElement);
+
+          // then
+          // the name is required by the DMN XSD, so it must be exported
+          expect(shape.businessObject.name).to.equal('');
+        }
+      ));
+
+    });
+
+
     it('should create an input data', inject(
       function(canvas, drdFactory, elementFactory, modeling) {
 
