@@ -11,6 +11,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FEAT`: return `warnings` from `saveXML` and pass them with `saveXML.done` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `FIX`: do not connect a decision service to the elements it contains, remove requirement when moving a decision into its service ([#1079](https://github.com/bpmn-io/dmn-js/issues/1079))
 * `DEPS`: update to `dmn-moddle@12.3.0`
+* `FIX`: translate the `Value` heading of the duration editor in comparison mode ([#1065](https://github.com/bpmn-io/dmn-js/issues/1065))
 
 ## 18.1.0
 
