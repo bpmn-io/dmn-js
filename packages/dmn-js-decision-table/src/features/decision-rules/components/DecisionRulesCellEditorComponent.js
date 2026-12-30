@@ -15,7 +15,9 @@ export default class DecisionRulesCellEditorComponent extends Component {
   constructor(props, context) {
     super(props, context);
 
-    this.changeCellValue = this.changeCellValue.bind(this);
+    const debounceInput = context.injector.get('debounceInput');
+
+    this.changeCellValue = debounceInput(this.changeCellValue.bind(this));
     this.onElementsChanged = this.onElementsChanged.bind(this);
   }
 
