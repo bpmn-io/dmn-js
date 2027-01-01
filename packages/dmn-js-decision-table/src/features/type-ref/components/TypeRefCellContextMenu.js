@@ -19,6 +19,9 @@ export default class TypeRefCellContextMenu extends Component {
   onTypeChange = (value) => {
     const element = this.getElement();
 
+    // an empty type reference must be omitted from the XML, not serialized as typeRef=""
+    value = value || undefined;
+
     const actualElement = is(element, 'dmn:LiteralExpression')
       ? element.$parent
       : element;
