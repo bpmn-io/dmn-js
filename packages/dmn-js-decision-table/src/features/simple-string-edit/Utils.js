@@ -103,7 +103,30 @@ export function getInputOrOutputValues(inputOrOutput) {
  * @return {string[]}
  */
 function splitValues(text) {
-  const values = text.match(/(?:"(?:\\.|[^"\\])*"|[^,])+/g) || [];
+  let values = [],
+      start = 0,
+      inString = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (char === '"') {
+      inString = !inString;
+    } else if (char === '\\' && inString) {
+
+      // skip escaped character
+      i++;
+    } else if (char === ',' && !inString) {
+      values.push(text.slice(start, i));
+
+      start = i + 1;
+    }
+  }
+
+  const rest = text.slice(start);
+
+  // split at every comma if string is not closed
+  values = values.concat(inString ? rest.split(',') : rest);
 
   return values.map(value => value.trim());
 }

@@ -87,6 +87,16 @@ describe('simple string edit - utils', function() {
       ]);
     });
 
+
+    it('should split at commas if string is not closed', function() {
+
+      // given
+      const businessObject = { outputValues: { text: '"foo", "bar, baz' } };
+
+      // then
+      expect(getInputOrOutputValues(businessObject)).to.eql([ '"foo"', '"bar', 'baz' ]);
+    });
+
   });
 
 });
