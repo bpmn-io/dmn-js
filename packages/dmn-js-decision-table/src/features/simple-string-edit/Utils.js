@@ -91,8 +91,44 @@ export function getInputOrOutputValues(inputOrOutput) {
   if (!inputOrOutputValues || isEmptyString(inputOrOutputValues.text)) {
     return [];
   } else {
-    return inputOrOutputValues.text.split(',').map(value => value.trim());
+    return splitValues(inputOrOutputValues.text);
   }
+}
+
+/**
+ * Split comma-separated values, ignoring commas inside of strings.
+ *
+ * @param {string} text - e.g. "foo", "bar, baz"
+ *
+ * @return {string[]}
+ */
+function splitValues(text) {
+  let values = [],
+      start = 0,
+      inString = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (char === '"') {
+      inString = !inString;
+    } else if (char === '\\' && inString) {
+
+      // skip escaped character
+      i++;
+    } else if (char === ',' && !inString) {
+      values.push(text.slice(start, i));
+
+      start = i + 1;
+    }
+  }
+
+  const rest = text.slice(start);
+
+  // split at every comma if string is not closed
+  values = values.concat(inString ? rest.split(',') : rest);
+
+  return values.map(value => value.trim());
 }
 
 function isEmptyString(string) {

@@ -61,6 +61,42 @@ describe('simple string edit - utils', function() {
       expect(getInputOrOutputValues(businessObject)).to.eql([]);
     });
 
+
+    it('should split values', function() {
+
+      // given
+      const businessObject = { outputValues: { text: '"foo","bar", baz' } };
+
+      // then
+      expect(getInputOrOutputValues(businessObject)).to.eql([ '"foo"', '"bar"', 'baz' ]);
+    });
+
+
+    it('should not split at commas inside of strings', function() {
+
+      // given
+      const businessObject = {
+        outputValues: { text: '"a, b, c", "say \\"hi, you\\"", "d"' }
+      };
+
+      // then
+      expect(getInputOrOutputValues(businessObject)).to.eql([
+        '"a, b, c"',
+        '"say \\"hi, you\\""',
+        '"d"'
+      ]);
+    });
+
+
+    it('should split at commas if string is not closed', function() {
+
+      // given
+      const businessObject = { outputValues: { text: '"foo", "bar, baz' } };
+
+      // then
+      expect(getInputOrOutputValues(businessObject)).to.eql([ '"foo"', '"bar', 'baz' ]);
+    });
+
   });
 
 });
